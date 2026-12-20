@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 import { entries, type Entry } from './content'
 import { profile } from './profile'
 import { ProfileContent } from './profile-content'
@@ -87,6 +87,8 @@ const replacements = new Map([
 export default function Gallery({ children }: { children: ReactNode[] }) {
   const [filter, setFilter] = useState('All')
   const [list, setList] = useState(false)
+  const [activePhoto, setActivePhoto] = useState<Photo | null>(null)
+  const photoDialog = useRef<HTMLDialogElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const home = !list && filter === 'All'
   const visible = home ? showcase : list || filter !== 'Photos' ? listing : archive
@@ -102,6 +104,13 @@ export default function Gallery({ children }: { children: ReactNode[] }) {
     window.addEventListener('popstate', restore)
     return () => window.removeEventListener('popstate', restore)
   }, [])
+
+  useEffect(() => {
+    const node = photoDialog.current
+    if (!node) return
+    if (activePhoto && !node.open) node.showModal()
+    else if (!activePhoto && node.open) node.close()
+  }, [activePhoto])
   function update(next: string, compact: boolean) {
     const url = new URL(location.href)
     if (next === 'All') url.searchParams.delete('show')
@@ -195,6 +204,18 @@ export default function Gallery({ children }: { children: ReactNode[] }) {
     if (milestone) return <MilestoneCard item={milestone} key={slug} flipId={flipId(slug)} />
     const cover = kind === 'Photo' ? photographs.find(image => image.album === item) : null
     if (kind === 'Photo' && !cover) return null
+    if (filter === 'Photos' && cover) {
+      return <button key={slug} type="button" onClick={() => setActivePhoto(cover)}
+        className={'card ' + kind + ' ' + slug} data-flip={flipId(slug)} aria-label={kind + ' — ' + title}>
+        <div className="visual"><Image src={cover.src} fill sizes="48px" alt="" /></div>
+        <div className="category">Photo</div>
+        {list && <ArrowUpRight className="arrow" size={16} />}
+        <div className="caption">
+          <h2>{title}</h2>
+          <p>{detail}</p>
+        </div>
+      </button>
+    }
     return <Link key={slug} href={'/' + slug} className={'card ' + kind + ' ' + slug} data-flip={flipId(slug)} aria-label={kind + ' — ' + title}>
       {cover
         ? <div className="visual"><Image src={cover.src} fill sizes="48px" alt="" /></div>
@@ -257,9 +278,16 @@ export default function Gallery({ children }: { children: ReactNode[] }) {
             <div className={'visual mosaic count-' + photos.length}>
               {photos.map((photo, j) => {
                 const small = photos.length > 1 && !(photos.length === 3 && j === 2)
+                if (filter === 'Photos') {
+                  return <button key={photo.alt} type="button" onClick={() => setActivePhoto(photo)}
+                    aria-label={photo.alt} aria-haspopup="dialog" className={photo.album.slug}>
+                    <Image src={photo.src} alt={photo.alt} fill priority={position === 0}
+                      sizes={small ? '(max-width:560px) 25vw, 160px' : '(max-width:560px) 50vw, 320px'} />
+                  </button>
+                }
                 const frameIndex = photo.album.frames?.findIndex(f => f.image === photo.src) ?? -1
                 const href = frameIndex > 0 ? `/${photo.album.slug}#photo-${frameIndex + 1}` : `/${photo.album.slug}`
-                return <Link key={photo.alt} href={href}
+                return <Link key={photo.alt} href={href} scroll={!href.includes('#')}
                   aria-label={`${photo.album.title} — ${photo.alt}`}
                   className={photo.album.slug}>
                   <Image src={photo.src} alt={photo.alt} fill priority={position === 0}
@@ -278,5 +306,30 @@ export default function Gallery({ children }: { children: ReactNode[] }) {
         document.getElementById('collection')?.focus()
       }}>View all {photographs.length} photographs →</button>
     </div>}
+    <dialog
+      ref={photoDialog}
+      className="photo-dialog"
+      aria-label={activePhoto?.alt ?? 'Photograph'}
+      onCancel={() => setActivePhoto(null)}
+      onClick={event => {
+        if (event.target === photoDialog.current) setActivePhoto(null)
+      }}
+    >
+      {activePhoto && (
+        <>
+          <button
+            type="button"
+            className="photo-dialog-close"
+            aria-label="Close photograph"
+            onClick={() => setActivePhoto(null)}
+          >
+            <X size={20} />
+          </button>
+          <div className="photo-dialog-frame">
+            <Image src={activePhoto.src} alt={activePhoto.alt} fill sizes="95vw" loading="eager" />
+          </div>
+        </>
+      )}
+    </dialog>
   </>
 }

@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { BackButton } from '../back-button'
 import { ProfileContent } from '../profile-content'
+import { ScrollToHash } from '../scroll-to-hash'
 import { entries, about, github, mail } from '../content'
 import { profile } from '../profile'
 
@@ -34,6 +35,7 @@ export default async function Detail(props:Props) {
   const related=entries.filter(e=>e.kind===item.kind)
   const next=related[(related.indexOf(item)+1)%related.length]
   return <article className="max-w-[760px] pb-16">
+    <ScrollToHash />
     <BackButton />
     <header className="mt-14 mb-10">
       <p className="label muted">{item===about?'Profile':item.kind}</p>
@@ -44,7 +46,7 @@ export default async function Detail(props:Props) {
       {item.frames.map(({image,alt},i)=>
         <Image key={image.src} id={`photo-${i+1}`} src={image} alt={alt} priority={i===0}
           placeholder="blur" sizes="(max-width: 768px) 96vw, 760px"
-          className="mx-auto w-auto max-h-[80svh] rounded-xl scroll-mt-6"/>
+          className="mx-auto w-auto max-h-[80svh] rounded-xl scroll-mt-24 sm:scroll-mt-8"/>
       )}
     </div>}
     {item.kind==='Photo' && !item.frames && <Image src={'/'+item.art} width={2848} height={2091} alt={item.title+' — monochrome portrait of Dhanush K'} priority sizes="(max-width: 768px) 96vw, 760px" className="w-full max-h-[75svh] object-contain bg-black rounded-xl"/>}

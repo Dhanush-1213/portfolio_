@@ -91,9 +91,9 @@ main {padding:68px 0 32px}
   gap:calc(var(--gap) / 2);
   z-index:0;
 }
-.mosaic a:hover img {transform:scale(1.01)}
-.mosaic a {position:relative;display:block;overflow:hidden}
-.mosaic a:focus-visible {outline-offset:-3px}
+.mosaic a:hover img,.mosaic button:hover img {transform:scale(1.01)}
+.mosaic a,.mosaic button {position:relative;display:block;width:100%;height:100%;overflow:hidden}
+.mosaic a:focus-visible,.mosaic button:focus-visible {outline-offset:-3px}
 .mosaic.count-2 {grid-template:1fr / repeat(2,1fr)}
 .tiles .waterside img {object-position:center 78%}
 .mosaic:is(.count-3,.count-4) {grid-template:repeat(2,1fr) / repeat(2,1fr)}
@@ -125,7 +125,7 @@ main {padding:68px 0 32px}
 }
 .rows-grouped {display:grid;gap:32px}
 .rows-heading {display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;font:500 11px 'Geist Mono Variable',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--quiet)}
-.rows .card {display:flex;align-items:center;gap:14px;padding:10px 10px;margin:0 -10px;border-top:1px solid var(--line);border-radius:8px;transition:background-color .18s}
+.rows .card {display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 10px;margin:0 -10px;border-top:1px solid var(--line);border-radius:8px;transition:background-color .18s}
 .rows .card:hover {background:color-mix(in srgb,var(--surface) 60%,transparent)}
 .rows .visual {position:relative;isolation:isolate;width:44px;aspect-ratio:1;border-radius:6px;flex:none}
 .rows .caption {min-width:0}
@@ -195,6 +195,25 @@ main {padding:68px 0 32px}
 .tiles .skyline img {object-position:center 63%}
 .tiles .kite img {object-position:center 60%}
 .tiles .coffee img {object-position:center 65%}
+
+html:has(.photo-dialog[open]) {overflow:hidden}
+.photo-dialog[open] {
+  display:grid;place-items:center;
+  width:100vw;height:100dvh;max-width:none;max-height:none;
+  border:0;margin:auto;padding:24px;
+  background:color-mix(in srgb,var(--paper) 96%,transparent);
+  backdrop-filter:blur(14px);
+  color:var(--ink);
+}
+.photo-dialog::backdrop {background:rgba(15,15,13,.65)}
+.photo-dialog-close {
+  position:absolute;top:14px;right:14px;z-index:2;
+  display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  background:transparent;color:var(--ink);transition:background-color .2s;
+}
+.photo-dialog-close:hover {background:var(--surface)}
+.photo-dialog-frame {position:relative;width:min(94vw,1100px);height:min(86dvh,820px)}
+.photo-dialog-frame img {object-fit:contain}
 .archive-link {display:flex;justify-content:center;padding:40px 0 24px;font-size:14px}
 .archive-link button:hover {text-decoration:underline;text-underline-offset:3px}
 #collection {scroll-margin-top:20px}
