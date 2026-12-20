@@ -35,6 +35,39 @@ import photo53 from './photos/53.jpg'
 import photo54 from './photos/54.jpg'
 import photo57 from './photos/57.jpg'
 import sunset from './photos/sunset.jpg'
+import n01 from './photos/n01.jpg'
+import n02 from './photos/n02.jpg'
+import n03 from './photos/n03.jpg'
+import n04 from './photos/n04.jpg'
+import n05 from './photos/n05.jpg'
+import n06 from './photos/n06.jpg'
+import n07 from './photos/n07.jpg'
+import n08 from './photos/n08.jpg'
+import n09 from './photos/n09.jpg'
+import n10 from './photos/n10.jpg'
+import n11 from './photos/n11.jpg'
+import n12 from './photos/n12.jpg'
+import n13 from './photos/n13.jpg'
+import n14 from './photos/n14.jpg'
+import n15 from './photos/n15.jpg'
+import n16 from './photos/n16.jpg'
+import n17 from './photos/n17.jpg'
+import n18 from './photos/n18.jpg'
+import n19 from './photos/n19.jpg'
+import n20 from './photos/n20.jpg'
+import n21 from './photos/n21.jpg'
+import n22 from './photos/n22.jpg'
+import n23 from './photos/n23.jpg'
+import n24 from './photos/n24.jpg'
+import n25 from './photos/n25.jpg'
+import n26 from './photos/n26.jpg'
+import n27 from './photos/n27.jpg'
+import n28 from './photos/n28.jpg'
+import n29 from './photos/n29.jpg'
+import n30 from './photos/n30.jpg'
+import n31 from './photos/n31.jpg'
+import n32 from './photos/n32.jpg'
+import n33 from './photos/n33.jpg'
 
 export type Frame = { image: StaticImageData; alt: string }
 
@@ -100,5 +133,50 @@ export const albums = {
   ]),
   'kite': album('kite', 'Kite season', [
     { image: photo30, alt: 'People flying kites in the evening light' },
+  ]),
+  'golden-dusk': album('golden-dusk', 'Dusk and towers', [
+    { image: n01, alt: 'A radio tower silhouetted against a blazing orange sunset' },
+    { image: n26, alt: 'A radio mast against crimson and amber sunset clouds' },
+    { image: n23, alt: 'Wide evening sky with scattered clouds and distant towers' },
+    { image: n28, alt: 'Power pylons silhouetted against a pastel dusk sky' },
+    { image: n08, alt: 'A tall transmission tower against warm evening clouds' },
+    { image: n05, alt: 'Utility poles and power lines beneath a bright afternoon sun' },
+  ]),
+  'still-flora': album('still-flora', 'Close to the ground', [
+    { image: n06, alt: 'A white butterfly resting on orange marigold blossoms' },
+    { image: n07, alt: 'Red tree blossoms reaching across a clear blue sky' },
+    { image: n20, alt: 'Green moss growing in a crevice of weathered stone' },
+    { image: n03, alt: 'Fine green fern-like leaves in soft daylight' },
+    { image: n29, alt: 'Cascading green leaves in close focus' },
+    { image: n33, alt: 'Slender branches and young leaves against morning clouds' },
+    { image: n04, alt: 'Freshly sunlit lawn grass' },
+  ]),
+  'grass-and-light': album('grass-and-light', 'Reeds and sky', [
+    { image: n25, alt: 'Seed heads silhouetted against a bright amber sunset' },
+    { image: n13, alt: 'Grass blades catching warm golden light by the water' },
+    { image: n14, alt: 'Silhouetted reeds against a pale evening sky' },
+    { image: n15, alt: 'A single grass stem swaying over blurred green fields' },
+    { image: n09, alt: 'Thin wild grass stems silhouetted against grey clouds' },
+  ]),
+  'city-transit': album('city-transit', 'Streets and steel', [
+    { image: n10, alt: 'Evening traffic passing beneath a steel pedestrian footbridge' },
+    { image: n11, alt: 'Looking up through a steel footbridge truss toward striped clouds' },
+    { image: n17, alt: 'Sunlight falling across a Namma Metro viaduct' },
+    { image: n19, alt: 'A metro bridge framed by roadside trees in morning light' },
+    { image: n22, alt: 'A sunlit residential facade with vines and utility wires' },
+    { image: n31, alt: 'Parked two-wheelers along a wet street seen from above' },
+    { image: n32, alt: 'Warm indoor lamps beneath a timber awning' },
+  ]),
+  'after-dark': album('after-dark', 'Evening glow', [
+    { image: n16, alt: 'A glowing red-and-amber hanging lantern against a deep blue dusk' },
+    { image: n30, alt: 'An illuminated apartment tower rising into the night sky' },
+    { image: n12, alt: 'Vertical trail of warm streetlamp bokeh in the dark' },
+    { image: n02, alt: 'Warm golden light across dark laptop keys' },
+  ]),
+  'open-sky': album('open-sky', 'Open sky', [
+    { image: n21, alt: 'Bright white cumulus clouds drifting across a deep blue sky' },
+    { image: n24, alt: 'High-altitude mackerel clouds streaked across blue sky' },
+    { image: n27, alt: 'Lush treetops framed beneath bright midday clouds' },
+    { image: n18, alt: 'Tree canopy branches silhouetted against a warm sky' },
   ]),
 }

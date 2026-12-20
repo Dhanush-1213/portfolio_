@@ -69,6 +69,12 @@ export const entries: Entry[] = [
     ]
   },
   albums.kite,
+  albums['golden-dusk'],
+  albums['still-flora'],
+  albums['grass-and-light'],
+  albums['city-transit'],
+  albums['after-dark'],
+  albums['open-sky'],
   {
     kind: 'Project', slug: 'predictive-maintenance', title: 'Predictive Maintenance',
     detail: 'Machine learning · FastAPI', art: 'signal', repo: 'predictive-maintenance-system',
