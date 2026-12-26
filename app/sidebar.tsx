@@ -32,18 +32,24 @@ export default function Sidebar({
         >
           <svg
             className="menu-morph"
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
+            width="34"
+            height="34"
+            viewBox="0 0 36 36"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.3"
+            strokeWidth="2.2"
             strokeLinecap="round"
             aria-hidden="true"
           >
-            <line className="dash-l" x1="3.5" y1="12" x2="7.5" y2="12" />
-            <line className="dash-m" x1="10" y1="12" x2="14" y2="12" />
-            <line className="dash-r" x1="16.5" y1="12" x2="20.5" y2="12" />
+            <g className="lf-idle">
+              <line className="lf-top" x1="8" y1="11.5" x2="28" y2="11.5" />
+              <line className="lf-mid" x1="12" y1="18" x2="24" y2="18" />
+              <line className="lf-bot" x1="8" y1="24.5" x2="28" y2="24.5" />
+            </g>
+            <g className="lf-close">
+              <line x1="10.5" y1="10.5" x2="25.5" y2="25.5" />
+              <line x1="25.5" y1="10.5" x2="10.5" y2="25.5" />
+            </g>
           </svg>
         </button>
       </div>

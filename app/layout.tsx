@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Mail } from 'lucide-react'
 import Theme from './theme'
 import Sidebar from './sidebar'
+import { OrbitLoader } from './orbit-loader'
 import avatar from './avatar.png'
 import { github, mail } from './content'
 import { profile } from './profile'
@@ -51,6 +52,7 @@ const personJsonLd = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><body>
+    <OrbitLoader />
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

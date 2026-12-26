@@ -7,6 +7,7 @@ import { ArrowUpRight, X } from 'lucide-react'
 import { entries, type Entry } from './content'
 import { profile } from './profile'
 import { ProfileContent } from './profile-content'
+import { FoldingGrid } from './folding-grid'
 import { albums } from './photos'
 import { MilestoneCard, milestones } from './journey'
 
@@ -242,12 +243,7 @@ export default function Gallery({ children }: { children: ReactNode[] }) {
         {filters.map(f => <button key={f} aria-pressed={f === filter} onClick={() => update(f, list)}>{f === 'All' ? 'Everything' : f}</button>)}
       </nav>
       {filter !== 'About' && <button className={'switch' + (list ? ' is-list' : '')} aria-label={list ? 'Switch to grid view' : 'Switch to list view'} aria-pressed={list} onClick={() => update(filter, !list)}>
-        <svg className="layout-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect className="sq-tl" x="3.5" y="3.5" width="7" height="7" rx="1.75"/>
-          <rect className="sq-tr" x="13.5" y="3.5" width="7" height="7" rx="1.75"/>
-          <rect className="sq-bl" x="3.5" y="13.5" width="7" height="7" rx="1.75"/>
-          <rect className="sq-br" x="13.5" y="13.5" width="7" height="7" rx="1.75"/>
-        </svg>
+        <FoldingGrid size={17} />
       </button>}
     </div>
     {filter === 'About' ? <article className="max-w-[760px] pb-16">
